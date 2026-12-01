@@ -1,0 +1,14 @@
+# Copy to docker-compose.override.yml for local changes to the compose setup
+# (networks, labels, volume options...). It is merged automatically by
+# `docker compose` and is not tracked by git.
+
+services:
+  amortize:
+    networks:
+      - proxy
+    # Uncomment to stop publishing the port when a reverse proxy reaches the container directly
+    # ports: !reset []
+
+networks:
+  proxy:
+    external: true   # existing network, e.g. the one your reverse proxy uses

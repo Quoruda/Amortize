@@ -23,7 +23,9 @@ docker compose up -d --build
 
 All settings go in `.env`, which is not tracked by git, so `git pull` never conflicts with your configuration. `DATA_PATH` sets the host folder for the database and `PORT` the host port.
 
-The container fixes the ownership of the data folder on start and runs the app as uid/gid 1000 (change with `PUID` / `PGID` in `.env`). On SELinux hosts (Fedora, RHEL), add `:z` to the volume in `docker-compose.yml` if the database still can't be opened.
+To change the compose setup itself (join a reverse proxy network, add labels, volume options...), copy `docker-compose.override.example.yml` to `docker-compose.override.yml`. Docker Compose merges it automatically and it is not tracked by git either.
+
+The container fixes the ownership of the data folder on start and runs the app as uid/gid 1000 (change with `PUID` / `PGID` in `.env`). On SELinux hosts (Fedora, RHEL), if the database still can't be opened, add the volume again with `:z` in your override file.
 
 Without Docker (Node 22.13 or later):
 
