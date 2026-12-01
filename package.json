@@ -1,0 +1,13 @@
+{
+  "name": "amortize",
+  "version": "1.0.0",
+  "description": "Track the per-day/per-month cost of your big purchases",
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openid-client": "^6.6.0"
+  }
+}
