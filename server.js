@@ -38,7 +38,14 @@ const legacyDb = path.join(cfg.dataDir, 'isworthit.db');
 if (!fs.existsSync(dbFile) && fs.existsSync(legacyDb)) {
   for (const ext of ['', '-wal', '-shm']) if (fs.existsSync(legacyDb + ext)) fs.renameSync(legacyDb + ext, dbFile + ext);
 }
-const db = new DatabaseSync(dbFile);
+let db;
+try {
+  db = new DatabaseSync(dbFile);
+} catch (e) {
+  console.error(`Cannot open the database at ${path.resolve(dbFile)}: ${e.message}`);
+  console.error('Check that this folder exists and is writable by the user running the app (and its SELinux label, if applicable).');
+  process.exit(1);
+}
 db.exec(`
   PRAGMA journal_mode = WAL;
   PRAGMA foreign_keys = ON;

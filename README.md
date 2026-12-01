@@ -17,8 +17,13 @@ This project was entirely vibe-coded with [Claude Code](https://claude.com/claud
 With Docker:
 
 ```bash
+cp .env.example .env    # then edit .env
 docker compose up -d --build
 ```
+
+All settings go in `.env`, which is not tracked by git, so `git pull` never conflicts with your configuration. `DATA_PATH` sets the host folder for the database and `PORT` the host port.
+
+The container fixes the ownership of the data folder on start and runs the app as uid/gid 1000 (change with `PUID` / `PGID` in `.env`). On SELinux hosts (Fedora, RHEL), add `:z` to the volume in `docker-compose.yml` if the database still can't be opened.
 
 Without Docker (Node 22.13 or later):
 
@@ -29,11 +34,11 @@ npm start
 
 The app listens on port 3000. To install it on a phone, it has to be served over HTTPS, so put it behind a reverse proxy (Caddy, Traefik, nginx...).
 
-Data is stored in `data/amortize.db`. Back up that folder.
+Data is stored in `amortize.db` inside the data folder (`./data` by default). Back up that folder.
 
 ## Configuration
 
-Everything is set through environment variables.
+Everything is set through environment variables (in `.env` when using Docker).
 
 | Variable | Default | |
 |---|---|---|
