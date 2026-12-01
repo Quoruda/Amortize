@@ -10,7 +10,7 @@ It's a small self-hosted web app. It can be installed on a phone as a PWA, suppo
 
 This project was entirely vibe-coded with [Claude Code](https://claude.com/claude-code).
 
-<img src="docs/screenshot-mobile.png" alt="Amortize on mobile" width="300">
+<p align="center"><img src="docs/screenshot-mobile.png" alt="Amortize on mobile" width="300"></p>
 
 ## Running it
 

@@ -1,4 +1,4 @@
-const CACHE = 'amortize-v8';
+const CACHE = 'amortize-v9';
 const ASSETS = ['/', '/index.html', '/app.js', '/i18n.js', '/style.css', '/manifest.webmanifest', '/favicon.png', '/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
